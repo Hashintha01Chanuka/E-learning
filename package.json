@@ -1,0 +1,13 @@
+{
+  "name": "lms",
+  "version": "1.0.0",
+  "description": "Learning Management System",
+  "private": true,
+  "workspaces": [
+    "client"
+  ],
+  "scripts": {
+    "client": "cd client && npm run dev",
+    "install:client": "cd client && npm install"
+  }
+}

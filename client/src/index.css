@@ -1,0 +1,248 @@
+@import url('https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&family=Outfit:wght@100..900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*{
+  font-family: outfit;
+}
+@layer base{
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+::-webkit-scrollbar{
+display:inline;
+}
+
+.rich-text { font-size: 15px; color: #7A7B7D; }
+
+.rich-text p { margin-bottom: 16px; }
+
+.rich-text h1 { font-size: 36px; font-weight: 800; color: #252525; margin: 32px 0; }
+
+.rich-text h2 { font-size: 22px; font-weight: 700; color: #252525; margin: 24px 0; }
+
+.rich-text h3 { font-size: 18px; font-weight: 600; color: #333333; margin: 20px 0; }
+
+.rich-text h4 { font-size: 16px; font-weight: 500; color: #444444; margin: 16px 0; }
+
+.rich-text h5 { font-size: 14px; font-weight: 400; color: #555555; margin: 12px 0; }
+
+.rich-text h6 { font-size: 12px; font-weight: 400; color: #666666; margin: 8px 0; }
+
+.rich-text strong { font-weight: 700; }
+
+.rich-text ol { margin-left: 30px; list-style-type: decimal; }
+
+.rich-text ul { margin-left: 30px; list-style-type: disc; }
+
+.rich-text li { margin-bottom: 8px; }
+
+/* Hide scrollbar but keep functionality */
+.hide-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;  /* Chrome, Safari and Opera */
+}
+
+/* Custom Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+  display: block;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c4c4c4;
+  border-radius: 5px;
+  transition: background-color 0.2s;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Firefox Scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #c4c4c4 #f1f1f1;
+}
+
+/* Testimonial card specific styles */
+.testimonial-shadow {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.testimonial-card-hover {
+  transition: transform 0.2s ease-in-out;
+}
+
+.testimonial-card-hover:hover {
+  transform: translateY(-4px);
+}
+
+/* Navbar Styles */
+.nav-link {
+  @apply text-gray-600 hover:text-gray-900 px-3 py-2 rounded-md text-sm font-medium;
+}
+
+.dropdown-item {
+  @apply block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 w-full text-left;
+}
+
+.mobile-nav-link {
+  @apply block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50;
+}
+
+/* Mobile Navigation Styles */
+@layer components {
+  .mobile-nav-link {
+    @apply block w-full px-4 py-3 text-base font-medium text-gray-700 hover:text-gray-900 
+           hover:bg-gray-50 rounded-md transition-colors duration-200;
+  }
+
+  .mobile-menu-overlay {
+    @apply fixed inset-0 bg-black bg-opacity-25 backdrop-blur-sm transition-opacity;
+  }
+
+  .mobile-menu-container {
+    @apply absolute top-full left-0 right-0 bg-white shadow-lg border-t 
+           border-gray-200 transform transition-transform duration-300 ease-in-out;
+  }
+}
+
+/* Safe Area Utilities */
+.safe-area-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Layout utilities */
+@layer utilities {
+  .page-container {
+    @apply px-4 sm:px-6 lg:px-8 max-w-screen-2xl mx-auto;
+  }
+
+  .content-spacing {
+    @apply mt-16 sm:mt-20 pb-8 sm:pb-0;
+  }
+
+  .responsive-grid {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6;
+  }
+
+  .responsive-padding {
+    @apply p-4 sm:p-6 lg:p-8;
+  }
+
+  .container-fluid {
+    @apply px-4 sm:px-6 lg:px-8 xl:px-36 mx-auto max-w-screen-2xl;
+  }
+
+  .section-padding {
+    @apply py-8 sm:py-12 lg:py-16;
+  }
+
+  .page-header {
+    @apply mt-16 sm:mt-20 px-4 sm:px-6 lg:px-8;
+  }
+
+  .card-grid {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6;
+  }
+
+  .form-container {
+    @apply max-w-md sm:max-w-lg md:max-w-xl lg:max-w-2xl mx-auto px-4 sm:px-6;
+  }
+}
+
+/* Mobile-first typography */
+.text-responsive {
+  @apply text-sm sm:text-base lg:text-lg;
+}
+
+.heading-responsive {
+  @apply text-xl sm:text-2xl lg:text-3xl font-bold;
+}
+
+/* Improve touch targets on mobile */
+.touch-target {
+  @apply min-h-[44px] min-w-[44px];
+}
+
+/* Mobile menu improvements */
+.mobile-menu {
+  @apply fixed inset-x-0 top-16 sm:top-20 bg-white border-t border-gray-200 shadow-lg;
+  max-height: calc(100vh - 4rem);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Mobile Typography */
+.text-mobile {
+  @apply text-sm sm:text-base lg:text-lg;
+}
+
+.heading-mobile {
+  @apply text-2xl sm:text-3xl lg:text-4xl font-bold;
+}
+
+/* Mobile Navigation */
+.mobile-nav {
+  height: calc(100vh - var(--nav-height));
+  @apply overflow-y-auto;
+}
+
+/* Rich Text Editor Styles */
+.ql-editor {
+  min-height: 200px;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.ql-container {
+  border-bottom-left-radius: 0.5rem;
+  border-bottom-right-radius: 0.5rem;
+}
+
+.ql-toolbar {
+  border-top-left-radius: 0.5rem;
+  border-top-right-radius: 0.5rem;
+  background-color: #f9fafb;
+  border-color: #e5e7eb;
+}
+
+/* Footer Positioning */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.footer {
+  width: 100%;
+  background: #111827;
+  margin-top: auto;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
